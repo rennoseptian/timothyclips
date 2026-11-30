@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C" version="7.22.0" title="Ref caption template 9x16" producer="main_bin">
+  <profile description="Vertical HD 30 fps" width="1080" height="1920" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="9" display_aspect_den="16" frame_rate_num="30" frame_rate_den="1" colorspace="709"/>
+  <producer id="black" in="00:00:00.000" out="00:00:04.967"><property name="length">00:00:05.000</property><property name="eof">pause</property><property name="resource">0</property><property name="aspect_ratio">1</property><property name="mlt_service">color</property><property name="mlt_image_format">rgba</property><property name="set.test_audio">0</property></producer>
+  <playlist id="background"><entry producer="black" in="00:00:00.000" out="00:00:04.967"/></playlist>
+  <producer id="cap0" in="00:00:00.000" out="00:00:02.967">
+    <property name="length">00:00:03.000</property>
+    <property name="eof">pause</property>
+    <property name="resource">#00000000</property>
+    <property name="mlt_service">color</property>
+    <property name="mlt_image_format">rgba</property>
+    <property name="aspect_ratio">1</property>
+    <property name="shotcut:caption">label kecil di atas</property>
+    <filter id="cap0_text" out="00:00:02.967">
+      <property name="argument">label kecil di atas</property>
+      <property name="geometry">0=0/1082:1080x84:100;2=0/1077:1080x84:100;8=0/1075:1080x84:100</property>
+      <property name="family">Inter Display</property>
+      <property name="size">68</property>
+      <property name="weight">500</property>
+      <property name="style">normal</property>
+      <property name="fgcolour">#ffffffff</property>
+      <property name="bgcolour">#00000000</property>
+      <property name="olcolour">#00000000</property>
+      <property name="outline">0</property>
+      <property name="pad">0</property>
+      <property name="halign">center</property>
+      <property name="valign">top</property>
+      <property name="opacity">1</property>
+      <property name="html">&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot;/&gt;&lt;/head&gt;&lt;body style=&quot;font-family:&#x27;Inter Display&#x27;; font-size:68px; font-weight:500; color:#ffffff;&quot;&gt;&lt;p align=&quot;center&quot; style=&quot;margin:0; line-height:1.12; letter-spacing:-1.36px; word-spacing:-4.08px;&quot;&gt;&lt;span style=&quot;font-family:&#x27;Inter Display&#x27;; font-size:68px; font-weight:500; letter-spacing:-1.36px; word-spacing:-4.08px; color:#ffffff;&quot;&gt;label kecil di atas&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</property>
+      <property name="mlt_service">qtext</property>
+      <property name="shotcut:filter">richText</property>
+      <property name="shotcut:animIn">00:00:00.000</property>
+      <property name="shotcut:animOut">00:00:00.000</property>
+    </filter>
+    <filter id="cap0_blur" out="00:00:02.967">
+      <property name="av.sigma">0=4.4;2=1.1;8=0</property>
+      <property name="av.steps">2</property>
+      <property name="mlt_service">avfilter.gblur</property>
+      <property name="shotcut:filter">blur_gaussian_av</property>
+    </filter>
+    <filter id="cap0_fin" in="00:00:00.000" out="00:00:00.100">
+      <property name="start">1</property>
+      <property name="level">0=0;3=1</property>
+      <property name="alpha">0=0;3=1</property>
+      <property name="mlt_service">brightness</property>
+      <property name="shotcut:filter">fadeInBrightness</property>
+      <property name="shotcut:animIn">00:00:00.133</property>
+    </filter>
+    <filter id="cap0_fout" in="00:00:02.900" out="00:00:02.967">
+      <property name="start">1</property>
+      <property name="level">0=1;2=0</property>
+      <property name="alpha">0=1;2=0</property>
+      <property name="mlt_service">brightness</property>
+      <property name="shotcut:filter">fadeOutBrightness</property>
+      <property name="shotcut:animOut">00:00:00.100</property>
+    </filter>
+  </producer>
+
+  <producer id="cap1" in="00:00:00.000" out="00:00:02.367">
+    <property name="length">00:00:02.400</property>
+    <property name="eof">pause</property>
+    <property name="resource">#00000000</property>
+    <property name="mlt_service">color</property>
+    <property name="mlt_image_format">rgba</property>
+    <property name="aspect_ratio">1</property>
+    <property name="shotcut:caption">Baris Kunci</property>
+    <filter id="cap1_text" out="00:00:02.367">
+      <property name="argument">Baris Kunci</property>
+      <property name="geometry">0=0/1169:1080x157:100;3=0/1157:1080x157:100;11=0/1153:1080x157:100</property>
+      <property name="family">Inter Display</property>
+      <property name="size">162</property>
+      <property name="weight">600</property>
+      <property name="style">normal</property>
+      <property name="fgcolour">#ffffffff</property>
+      <property name="bgcolour">#00000000</property>
+      <property name="olcolour">#00000000</property>
+      <property name="outline">0</property>
+      <property name="pad">0</property>
+      <property name="halign">center</property>
+      <property name="valign">top</property>
+      <property name="opacity">1</property>
+      <property name="html">&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot;/&gt;&lt;/head&gt;&lt;body style=&quot;font-family:&#x27;Inter Display&#x27;; font-size:162px; font-weight:600; color:#ffffff;&quot;&gt;&lt;p align=&quot;center&quot; style=&quot;margin:0; line-height:0.92; letter-spacing:-7.29px; word-spacing:-9.72px;&quot;&gt;&lt;span style=&quot;font-family:&#x27;Inter Display&#x27;; font-size:162px; font-weight:600; letter-spacing:-7.29px; word-spacing:-9.72px; color:#ffffff;&quot;&gt;Baris Kunci&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</property>
+      <property name="mlt_service">qtext</property>
+      <property name="shotcut:filter">richText</property>
+      <property name="shotcut:animIn">00:00:00.000</property>
+      <property name="shotcut:animOut">00:00:00.000</property>
+    </filter>
+    <filter id="cap1_blur" out="00:00:02.367">
+      <property name="av.sigma">0=10.5;3=2.6;11=0</property>
+      <property name="av.steps">2</property>
+      <property name="mlt_service">avfilter.gblur</property>
+      <property name="shotcut:filter">blur_gaussian_av</property>
+    </filter>
+    <filter id="cap1_fin" in="00:00:00.000" out="00:00:00.133">
+      <property name="start">1</property>
+      <property name="level">0=0;4=1</property>
+      <property name="alpha">0=0;4=1</property>
+      <property name="mlt_service">brightness</property>
+      <property name="shotcut:filter">fadeInBrightness</property>
+      <property name="shotcut:animIn">00:00:00.167</property>
+    </filter>
+    <filter id="cap1_fout" in="00:00:02.300" out="00:00:02.367">
+      <property name="start">1</property>
+      <property name="level">0=1;2=0</property>
+      <property name="alpha">0=1;2=0</property>
+      <property name="mlt_service">brightness</property>
+      <property name="shotcut:filter">fadeOutBrightness</property>
+      <property name="shotcut:animOut">00:00:00.100</property>
+    </filter>
+  </producer>
+
+  <producer id="cap2" in="00:00:00.000" out="00:00:01.767">
+    <property name="length">00:00:01.800</property>
+    <property name="eof">pause</property>
+    <property name="resource">#00000000</property>
+    <property name="mlt_service">color</property>
+    <property name="mlt_image_format">rgba</property>
+    <property name="aspect_ratio">1</property>
+    <property name="shotcut:caption">label penutup</property>
+    <filter id="cap2_text" out="00:00:01.767">
+      <property name="argument">label penutup</property>
+      <property name="geometry">0=0/1314:1080x84:100;2=0/1309:1080x84:100;8=0/1307:1080x84:100</property>
+      <property name="family">Inter Display</property>
+      <property name="size">68</property>
+      <property name="weight">500</property>
+      <property name="style">normal</property>
+      <property name="fgcolour">#ffffffff</property>
+      <property name="bgcolour">#00000000</property>
+      <property name="olcolour">#00000000</property>
+      <property name="outline">0</property>
+      <property name="pad">0</property>
+      <property name="halign">center</property>
+      <property name="valign">top</property>
+      <property name="opacity">1</property>
+      <property name="html">&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot;/&gt;&lt;/head&gt;&lt;body style=&quot;font-family:&#x27;Inter Display&#x27;; font-size:68px; font-weight:500; color:#ffffff;&quot;&gt;&lt;p align=&quot;center&quot; style=&quot;margin:0; line-height:1.12; letter-spacing:-1.36px; word-spacing:-4.08px;&quot;&gt;&lt;span style=&quot;font-family:&#x27;Inter Display&#x27;; font-size:68px; font-weight:500; letter-spacing:-1.36px; word-spacing:-4.08px; color:#ffffff;&quot;&gt;label penutup&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</property>
+      <property name="mlt_service">qtext</property>
+      <property name="shotcut:filter">richText</property>
+      <property name="shotcut:animIn">00:00:00.000</property>
+      <property name="shotcut:animOut">00:00:00.000</property>
+    </filter>
+    <filter id="cap2_blur" out="00:00:01.767">
+      <property name="av.sigma">0=4.4;2=1.1;8=0</property>
+      <property name="av.steps">2</property>
+      <property name="mlt_service">avfilter.gblur</property>
+      <property name="shotcut:filter">blur_gaussian_av</property>
+    </filter>
+    <filter id="cap2_fin" in="00:00:00.000" out="00:00:00.100">
+      <property name="start">1</property>
+      <property name="level">0=0;3=1</property>
+      <property name="alpha">0=0;3=1</property>
+      <property name="mlt_service">brightness</property>
+      <property name="shotcut:filter">fadeInBrightness</property>
+      <property name="shotcut:animIn">00:00:00.133</property>
+    </filter>
+    <filter id="cap2_fout" in="00:00:01.700" out="00:00:01.767">
+      <property name="start">1</property>
+      <property name="level">0=1;2=0</property>
+      <property name="alpha">0=1;2=0</property>
+      <property name="mlt_service">brightness</property>
+      <property name="shotcut:filter">fadeOutBrightness</property>
+      <property name="shotcut:animOut">00:00:00.100</property>
+    </filter>
+  </producer>
+
+  <playlist id="playlist0"><property name="shotcut:video">1</property><property name="shotcut:name">V1 Video</property></playlist>
+  <playlist id="playlist1"><property name="shotcut:video">1</property><property name="shotcut:name">V2 Teks baris 1 (atas)</property>
+    <entry producer="cap0" in="00:00:00.000" out="00:00:02.967"/>
+  </playlist>
+  <playlist id="playlist2"><property name="shotcut:video">1</property><property name="shotcut:name">V3 Teks baris 2</property>
+    <blank length="00:00:00.600"/>
+    <entry producer="cap1" in="00:00:00.000" out="00:00:02.367"/>
+  </playlist>
+  <playlist id="playlist3"><property name="shotcut:video">1</property><property name="shotcut:name">V4 Teks baris 3</property>
+    <blank length="00:00:01.200"/>
+    <entry producer="cap2" in="00:00:00.000" out="00:00:01.767"/>
+  </playlist>
+  <tractor id="tractor0" in="00:00:00.000" out="00:00:04.967">
+    <property name="shotcut">1</property>
+    <track producer="background"/>
+    <track producer="playlist0"/>
+    <track producer="playlist1"/>
+    <track producer="playlist2"/>
+    <track producer="playlist3"/>
+    <transition mlt_service="mix" a_track="0" b_track="1" always_active="1" sum="1"/>
+    <transition mlt_service="qtblend" a_track="0" b_track="1" compositing="0" distort="0" rotate_center="0"/>
+    <transition mlt_service="qtblend" a_track="0" b_track="2" compositing="0" distort="0" rotate_center="0"/>
+    <transition mlt_service="qtblend" a_track="0" b_track="3" compositing="0" distort="0" rotate_center="0"/>
+    <transition mlt_service="qtblend" a_track="0" b_track="4" compositing="0" distort="0" rotate_center="0"/>
+  </tractor>
+</mlt>
