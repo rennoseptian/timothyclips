@@ -6,7 +6,7 @@ import { REF_CAPS, REF_FPS, RefCap, RefLine } from "./ref";
 // Template caption "Ref" (v14), ditiru dari dataset Reference (public/Reference). Detail:
 //  - Font grotesk gaya Helvetica (Inter Display): label kecil Medium, baris kunci SemiBold. Rasio ukuran 0.36 : 1.
 //  - Tracking rapat (kunci -0.045em, label -0.02em), spasi antar-kata dipersempit (-0.06em), line-height ~0.9.
-//  - Rata kiri, blok menempel di pojok kiri-atas (di vertikal: di atas kepala). Baris menumpuk ke bawah mengikuti ucapan.
+//  - (16:9/4:3) rata kiri; (9:16, permintaan user) rata TENGAH di bawah dagu. Blok menempel di pojok kiri-atas (di vertikal: di atas kepala). Baris menumpuk ke bawah mengikuti ucapan.
 //  - Satu baris = satu unit muncul: opacity naik cepat (4-5 frame), blur ~13% ukuran huruf menajam (8-11 frame, ease-out),
 //    naik 10% ukuran huruf, dan tracking mengetat dari +0.05em ke nilai akhir. Baris sebelumnya TETAP tajam.
 //  - Keluar cepat (3 frame) bersama potongan kamera / frasa berikutnya.
@@ -14,8 +14,8 @@ import { REF_CAPS, REF_FPS, RefCap, RefLine } from "./ref";
 // harus sama dengan TRACK di scripts/build-ref.py
 const TRACK = { s: -0.02, l: -0.045 } as const;
 const FAM = { s: "InterDisplayMedium, sans-serif", l: "InterDisplaySemiBold, sans-serif" } as const;
-export const SMALL_RATIO = 0.36;
-const bigRatio = (W: number, H: number) => (H > W ? 0.095 : 0.115); // ukuran huruf kunci maksimum, pecahan sisi terpendek layar
+export const SMALL_RATIO = 0.42;
+const bigRatio = (W: number, H: number) => (H > W ? 0.15 : 0.115); // ukuran huruf kunci maksimum, pecahan sisi terpendek layar
 
 export const useRefFonts = () => {
   const { delayRender, continueRender, cancelRender } = useDelayRender();
@@ -36,8 +36,9 @@ const ease = (v: number, dur: number) => Easing.out(Easing.cubic)(ramp(v, dur));
 /** kotak teks (px). Di vertikal: di bawah dagu (chin, px), di atas baju hitam; di 16:9/4:3: kiri-atas, wajah di kanan */
 export const boxFor = (W: number, H: number, avoid?: number) => {
   if (H > W) {
-    const top = Math.min(0.8 * H, Math.max(0.6 * H, (avoid ?? 0.55 * H) + 0.035 * H));
-    return { left: 0.07 * W, top, width: 0.86 * W, height: 0.94 * H - top };
+    // vertikal: blok rata tengah, menempel tepat di bawah dagu (sedekat mungkin ke tengah layar tanpa menutup wajah)
+    const top = Math.min(0.75 * H, Math.max(0.45 * H, (avoid ?? 0.5 * H) + 0.03 * H));
+    return { left: 0.05 * W, top, width: 0.9 * W, height: 0.94 * H - top };
   }
   // avoid = tepi kiri wajah (px): kotak tidak boleh menyentuh kepala
   const left = 0.045 * W;
@@ -66,6 +67,7 @@ export const RefCapView: React.FC<{ cap: RefCap; index: number; avoid?: number }
   const frame = useCurrentFrame();
   const { width: W, height: H, durationInFrames } = useVideoConfig();
   const box = boxFor(W, H, avoid);
+  const center = H > W;
   const hs = fit(cap.lines, box.width, box.height, bigRatio(W, H) * Math.min(W, H));
   const ss = hs * SMALL_RATIO;
   const q = ramp(frame - (durationInFrames - 3), 3); // keluar cepat
@@ -73,8 +75,8 @@ export const RefCapView: React.FC<{ cap: RefCap; index: number; avoid?: number }
 
   return (
     <AbsoluteFill name={`Caption ${index + 1}`}>
-      <div style={{ position: "absolute", ...box, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-start" }}>
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+      <div style={{ position: "absolute", ...box, display: "flex", flexDirection: "column", alignItems: center ? "center" : "flex-start", justifyContent: "flex-start" }}>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: center ? "center" : "flex-start" }}>
           {/* peredam tipis di belakang blok supaya putih tetap terbaca di dinding terang */}
           <div
             style={{
@@ -84,7 +86,7 @@ export const RefCapView: React.FC<{ cap: RefCap; index: number; avoid?: number }
               top: -hs * 0.3,
               bottom: -hs * 0.3,
               opacity: Math.min(1, frame / 6) * (1 - q),
-              background: "radial-gradient(ellipse closest-side at 45% 50%, rgba(0,0,0,0.30) 20%, rgba(0,0,0,0) 100%)",
+              background: "radial-gradient(ellipse closest-side at 50% 50%, rgba(0,0,0,0.30) 20%, rgba(0,0,0,0) 100%)",
             }}
           />
           {cap.lines.map((line, i) => {
@@ -99,8 +101,8 @@ export const RefCapView: React.FC<{ cap: RefCap; index: number; avoid?: number }
             const ty = (1 - p) * fs * 0.1;
             const tracking = TRACK[line.k] + (1 - p) * 0.05;
             const mt = i === 0 ? 0 : big ? hs * 0.01 : hs * 0.03;
-            const align = line.m === "<" ? "flex-end" : "flex-start";
-            const ml = line.m === ">" ? bigW * 0.12 : 0;
+            const align = center ? "center" : line.m === "<" ? "flex-end" : "flex-start";
+            const ml = !center && line.m === ">" ? bigW * 0.12 : 0;
             return (
               <div
                 key={i}
@@ -114,6 +116,7 @@ export const RefCapView: React.FC<{ cap: RefCap; index: number; avoid?: number }
                   letterSpacing: `${tracking}em`,
                   wordSpacing: "-0.06em",
                   whiteSpace: "nowrap",
+                  textAlign: center ? "center" : "left",
                   color: "#fff",
                   opacity,
                   filter: `blur(${blur}px)`,
