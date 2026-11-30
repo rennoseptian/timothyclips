@@ -87,3 +87,4 @@ Jalankan ulang: matte (RVM), `python3 scripts/track-face.py` (facetrack.ts; set 
 - v10b: user minta versi 4:3: composition `TimothyClip43` memakai kamera/caption 16:9 apa adanya (tanpa perubahan kode lain), sudah dicek penuh.
 - Hero belakang-subjek (16:9 dan 4:3) tidak boleh terpotong tepi bingkai atau kepala: kotak hero dibatasi antara tepi layar dan sisi kepala (Captions.tsx, margin 0.8x lebar wajah). Teks hero jadi lebih kecil, tapi terbaca penuh. 9:16 tidak berubah.
 - v14b: user: "tulisannya taruh di tengah agar mudah dibaca, perbesar lagi ukurannya, fokus pada versi 9:16". Ref 9:16: teks rata tengah di bawah dagu, kunci 15%, label 0.42x; versi lain tidak dipakai user.
+- v14c: user sempat minta template Shotcut (`shotcut/`, `scripts/make-shotcut.py`, tidak teruji) lalu membatalkannya: "lupakan, pakai metode sebelumnya". Pakai Remotion saja; jangan tawarkan Shotcut lagi.
