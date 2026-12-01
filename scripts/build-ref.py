@@ -20,12 +20,12 @@ from PIL import ImageFont
 
 FPS = 30
 START = 0.0                  # klip mulai dari awal video (ucapan langsung mulai)
-END = 42.4                   # durasi footage (video 42.4 dtk)
+END = 69.45                  # footage berakhir setelah "otak lu." (sumber 70.0 dtk berakhir di tengah kata berikutnya, jadi serpihan itu dibuang)
 HOLD = 0.8                   # frame terakhir ditahan (audio senyap) supaya baris terakhir sempat terbaca
 TOTAL = END + HOLD
 LEAD = 0.04                  # baris muncul sedikit sebelum kata pertamanya
 
-WORDS = json.load(open("scripts/words-ref.json"))
+WORDS = json.load(open("scripts/words-momen.json"))
 WORDS = [w for w in WORDS if not w.get("x")]
 
 TRACK = {"s": -0.02, "l": -0.045}   # harus sama dengan RefCaptions.tsx
@@ -40,60 +40,86 @@ def width_em(text, kind):
     return round(w + TRACK[kind] * len(text) - 0.06 * text.count(" "), 3)
 
 
-# ---------------- SHOTS (from, to, zoom0, zoom1, px, py, blur) ----------------
-# Potongan jatuh di awal frasa; ukuran bergantian lebar/rapat supaya tension naik. px = posisi wajah di layar 16:9
-# (wajah selalu di kanan karena teks di kiri-atas); di 9:16 wajah di tengah-bawah.
-SHOTS = [
-    (0.00, 2.40, 1.30, 1.38, 0.62, 0.50, 0),
-    (2.40, 5.18, 1.65, 1.75, 0.64, 0.46, 12),
-    (5.18, 9.04, 1.15, 1.22, 0.60, 0.52, 12),
-    (9.04, 12.84, 1.55, 1.65, 0.63, 0.48, 12),
-    (12.84, 16.14, 1.25, 1.32, 0.61, 0.50, 12),
-    (16.14, 19.05, 1.80, 1.90, 0.64, 0.46, 12),
-    (19.05, 22.63, 1.20, 1.28, 0.60, 0.52, 12),
-    (22.63, 26.76, 1.60, 1.70, 0.63, 0.48, 12),
-    (26.76, 31.14, 1.30, 1.40, 0.61, 0.50, 12),
-    (31.14, 33.00, 1.45, 1.50, 0.62, 0.48, 12),
-    (33.00, 36.71, 1.90, 2.00, 0.64, 0.46, 12),
-    (36.71, 40.18, 1.25, 1.32, 0.60, 0.52, 12),
-    (40.18, TOTAL, 1.70, 1.88, 0.63, 0.48, 12),
-]
+# ---------------- SHOTS dibuat otomatis dari awal caption ----------------
+# Potongan selalu jatuh di awal caption, minimal MIN_SHOT dtk per shot; zoom bergantian lebar/rapat (tension naik
+# bertahap), tiap shot zoom-in pelan saja. px/py = posisi wajah di layar 16:9 (wajah di kanan karena teks kiri-atas).
+MIN_SHOT = 3.2
+ZOOMS = [1.30, 1.65, 1.15, 1.55, 1.25, 1.80, 1.20, 1.60, 1.35, 1.90, 1.25, 1.70]
+PXY = [(0.62, 0.50), (0.64, 0.46), (0.60, 0.52), (0.63, 0.48)]
+
+
+def make_shots(caps):
+    cuts = [0.0]
+    for c in caps:
+        if c["at"] - cuts[-1] >= MIN_SHOT and TOTAL - c["at"] >= 1.5:
+            cuts.append(c["at"])
+    bounds = cuts + [TOTAL]
+    shots = []
+    for i in range(len(cuts)):
+        z0 = ZOOMS[i % len(ZOOMS)]
+        px, py = PXY[i % len(PXY)]
+        shots.append((bounds[i], bounds[i + 1], z0, round(z0 + 0.08 + 0.01 * (z0 > 1.5), 2), px, py, 0 if i == 0 else 12))
+    return shots
+
 
 # ---------------- PHRASES: ((kata_dari, kata_sampai), "baris / baris / **kunci**") ----------------
 PHRASES = [
-    ((0, 2), "gua selalu / **bilang,**"),
-    ((3, 7), "seni dari / menjadi seorang / **pengusaha**"),
-    ((8, 13), "<adalah kita bisa / **menerima** / **tai ini.**"),
-    ((14, 16), "kalian dengar / **baik-baik,**"),
-    ((17, 20), "kita bisa / menerima / **tai**"),
-    ((21, 26), "dalam jangka / waktu yang super / **panjang,**"),
-    ((27, 31), "dan kita bisa / **endure pain,**"),
-    ((32, 34), "kesakitan, / **dikhianati** / partner."),
-    ((35, 40), ">kita harus bisa / ngalamin / **semua itu.**"),
-    ((41, 45), "itu baru namanya / jadi / **pengusaha.**"),
-    ((46, 52), "pengusaha itu / **susah banget** / dan gak gampang."),
-    ((53, 55), "lu semua / **bilang,**"),
-    ((56, 60), ">\"oh enak lu / jadi / **pengusaha,\"**"),
-    ((61, 66), "ya kan / karyawan yang kerja / **capek-capek,**"),
-    ((67, 70), "kita yang dapat / **duitnya.**"),
-    ((71, 78), "tapi lu pikir gak, / kalau usaha lu / **bangkrut,**"),
-    ((79, 82), "karyawan lu / **mau kemana?**"),
-    ((83, 89), "pernah gak lu / **lay off** / 60 orang?"),
-    ((90, 97), "lu lihat mereka / keluar dari kantor lu / **nangis.**"),
-    ((98, 106), "itu hal-hal yang gak pernah / **masuk di pikiran lu.**"),
-    ((107, 111), ">jadi / **pengusaha** / itu fungsinya adalah"),
-    ((112, 116), "kita bisa tahan / **rasa sakit**"),
-    ((117, 121), "dalam waktu / yang sangat / **panjang.**"),
-    ((122, 126), "yang gua bilang / **tadi semua,**"),
-    ((127, 133), "mampu gak lu / **lay off** / karyawan gitu?"),
-    ((134, 136), "di saat / **diperlukan.**"),
-    ((137, 141), "mampu gak lu bikin / **keputusan-keputusan**"),
-    ((142, 143), "yang / **susah?**"),
+    ((0, 7), "gua kasih tau ya, / fungsi / **duit asli** / ya."),
+    ((8, 16), "di saat lu bisa / telepon nyokap lu, / **lu bilang,**"),
+    ((17, 22), "mah, mama gausah / **kerja lagi ya.**"),
+    ((23, 25), "itu baru / **bahagia.**"),
+    ((26, 31), "itu dapet / **dari mana?** / Tanggung Jawab."),
+    ((32, 35), "jadi jangan jadi / **banci.**"),
+    ((36, 41), "apalagi lu laki, / jangan jadi / **banci.**"),
+    ((42, 46), "kayak pecundang lah, / cuma / **komen-komen.**"),
+    ((47, 53), "gua paling benci ya / orang di / **dunia**"),
+    ((54, 57), "yang cuma kerjanya / **komen,**"),
+    ((58, 61), "misalnya di / **YouTube nih,**"),
+    ((62, 66), "di TikTok lu, / **lu komen,**"),
+    ((67, 73), "oh ini... apa sih ini, / ini / **Privilege,**"),
+    ((74, 79), "orang tuanya kaya, / ini / **orang tuanya\u2014**"),
+    ((80, 88), "lu / **sadar gak sih?** / lu ngetik itu pake apa?"),
+    ((89, 94), "lu ngetik itu pake / **handphone** / loh."),
+    ((95, 101), "lu ngetik pake / **handphone,** / lu masih punya"),
+    ((102, 107), "kuota, lu punya / **pulsa** / untuk komen."),
+    ((108, 111), "lu bahkan punya / **waktu,**"),
+    ((112, 116), "ya lu masih punya / **mata,**"),
+    ((117, 121), "masih punya / **jari lengkap,** / tangan."),
+    ((122, 127), "lu bisa komen / orang lain / **privilege,**"),
+    ((128, 133), "itu / **goblok** / ga sih lu bayangin?"),
+    ((134, 142), "lu ga liat orang-orang / yang susah / **setengah mati ya?**"),
+    ((143, 147), "yang mau makan aja / **susah.**"),
+    ((148, 153), "lu ga liat orang-orang / di / **Syria**"),
+    ((154, 159), "yang tiba-tiba atapnya / dikenak / **bom gitu?**"),
+    ((160, 165), "dan mereka masih harus / cari / **roti.**"),
+    ((166, 172), "lu masih bisa bilang / hidup lu / **privilege**"),
+    ((173, 176), "dengan main / **handphone** / begini?"),
+    ((177, 182), "lu orang paling / **goblok** / di dunia."),
+    ((183, 191), "lu tuker hidup / **gua sama lu** / dengan / **otak gua.**"),
+    ((192, 198), "gua jamin / satu tahun gua udah / **kaya.**"),
+    ((199, 202), "kenapa lu / **ga kaya?**"),
+    ((203, 208), "lu / **miskin** / aja kayak gitu, kenapa?"),
+    ((209, 215), "gak punya / **otak** / tuh, / liat gue / **otaknya.**"),
+    ((216, 220), "gak ada isinya / **otak lu,**"),
+    ((221, 223), "sampah doang / **isinya.**"),
+    ((224, 231), "makanya kalau udah / tau otak isi / **sampah,** / **diisi.**"),
+    ((232, 236), "tiap kali cari / di / **internet,**"),
+    ((237, 243), "kalian cari gimana sih / caranya uang / **bekerja?**"),
+    ((244, 248), "gimana sih cara ini / **bekerja?**"),
+    ((249, 253), "oh, / **bisnis** / tuh kerjanya gimana?"),
+    ((254, 257), "**konglomerasi** / tuh kerjanya gimana?"),
+    ((258, 262), "jangan cuma cari / **gosip-gosip** / artis,"),
+    ((263, 267), "isinya / **sampah** / lagi / **otak lu.**"),
 ]
 
 
+def big_ok(raw):
+    # ** hanya boleh membungkus SELURUH baris (satu baris = satu ukuran)
+    return "**" not in raw or (raw.startswith("**") and raw.endswith("**") and raw.count("**") == 2)
+
+
 def norm(s):
-    return re.sub(r"[^\w\-]", "", s.lower())
+    return re.sub(r"[^\w\-]", "", s.lower()).strip("-")
 
 
 def build():
@@ -110,6 +136,7 @@ def build():
             mode = ""
             if raw[:1] in "<>":
                 mode, raw = raw[0], raw[1:]
+            assert big_ok(raw), f"tanda ** tidak utuh di baris: {raw}"
             big = raw.startswith("**") and raw.endswith("**")
             body = raw[2:-2] if big else raw
             toks = body.split()
@@ -137,6 +164,7 @@ def build():
 
 
 caps = build()
+SHOTS = make_shots(caps)
 
 if "--print" in sys.argv:
     for i, w in enumerate(WORDS):

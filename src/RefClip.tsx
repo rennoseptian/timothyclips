@@ -1,12 +1,13 @@
 import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Easing, Freeze, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { FACE_TRACK } from "./facetrack-ref";
+import { FACE_TRACK } from "./facetrack-momen";
 import { REF_CAPS, REF_DURATION_FRAMES, REF_FPS, REF_SHOTS, REF_TICKS, REF_VIDEO_FRAMES } from "./ref";
 import { RefCaptions } from "./RefCaptions";
 
 // Kamera template "Ref": bingkai tetap per shot, zoom-in pelan, blur singkat saat shot baru (aturan Timothy).
 // Wajah selalu di sisi kanan (16:9/4:3) atau di bawah blok teks (9:16).
-export const REF_VIDEO = "Video/JIdT4vx38lk-8.04-8.46.mp4";
+export const REF_VIDEO = "Video/momen_timothy.mp4";
+const AUDIO_FADE = 5; // frame terakhir footage: suara dipudarkan supaya tidak ada ujung kata terpotong
 const SRC_W = 1920;
 const SRC_H = 1080;
 
@@ -53,26 +54,55 @@ const Footage: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const c = refCameraAt(frame / fps, width, height);
+  const style = {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    width: SRC_W,
+    height: SRC_H,
+    transformOrigin: "0 0",
+    transform: `translate(${c.tx}px, ${c.ty}px) scale(${c.z})`,
+    filter: `blur(${c.blur}px) contrast(1.03) saturate(1.04)`,
+  } as const;
+  // PENTING: <Video> tidak boleh dibungkus <Freeze>. Freeze membuat audio video senyap (bug "suara hilang" di render).
+  // Footage diputar normal selama REF_VIDEO_FRAMES; sesudahnya frame terakhir ditahan lewat Sequence terpisah (tanpa suara).
   return (
-    <Freeze frame={Math.min(frame, REF_VIDEO_FRAMES - 1)}>
-      <Video
-        name="Footage"
-        src={staticFile(REF_VIDEO)}
-        muted={frame >= REF_VIDEO_FRAMES}
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: SRC_W,
-          height: SRC_H,
-          transformOrigin: "0 0",
-          transform: `translate(${c.tx}px, ${c.ty}px) scale(${c.z})`,
-          filter: `blur(${c.blur}px) contrast(1.03) saturate(1.04)`,
-        }}
-      />
-    </Freeze>
+    <>
+      <Sequence name="Footage" from={0} durationInFrames={REF_VIDEO_FRAMES} layout="none">
+        <Video
+          name="Footage"
+          src={staticFile(REF_VIDEO)}
+          volume={(f) => interpolate(f, [REF_VIDEO_FRAMES - AUDIO_FADE, REF_VIDEO_FRAMES - 1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+          style={style}
+        />
+      </Sequence>
+      <Sequence name="Tahan frame terakhir" from={REF_VIDEO_FRAMES} layout="none">
+        <Freeze frame={0}>
+          <Video name="Frame terakhir" src={staticFile(REF_VIDEO)} trimBefore={REF_VIDEO_FRAMES - 1} muted style={style} />
+        </Freeze>
+      </Sequence>
+    </>
   );
 };
+
+// variasi klik: beberapa bunyi (sudah dinormalkan ke loudness yang sama) dipakai bergantian,
+// tanpa pengulangan berurutan, dengan sedikit variasi kecepatan dan volume supaya tidak terdengar mekanis
+const TICKS = [
+  "Sfx/normalized/click-1-boost.wav",
+  "Sfx/normalized/tick-click.wav",
+  "Sfx/normalized/tick-finger.wav",
+  "Sfx/normalized/tick-app-click.wav",
+  "Sfx/normalized/tick-click-1.wav",
+  "Sfx/normalized/tick-cut-game.wav",
+];
+const TICK_ORDER = [0, 2, 1, 4, 3, 5, 1, 0, 3, 2, 5, 4, 2, 0, 4, 1, 5, 3]; // tiap angka beda dari tetangganya
+const TICK_RATE = [1.0, 1.06, 0.94, 1.1, 0.97, 1.03, 0.92];
+const TICK_VOL = [1.0, 0.85, 1.1, 0.9, 1.05, 0.8, 0.95];
+const tickFor = (i: number) => ({
+  src: TICKS[TICK_ORDER[i % TICK_ORDER.length]],
+  rate: TICK_RATE[(i * 3) % TICK_RATE.length],
+  vol: TICK_VOL[(i * 5) % TICK_VOL.length],
+});
 
 export const RefClip: React.FC<{ sfx: boolean; sfxGain: number }> = ({ sfx, sfxGain }) => {
   const frame = useCurrentFrame();
@@ -86,7 +116,7 @@ export const RefClip: React.FC<{ sfx: boolean; sfxGain: number }> = ({ sfx, sfxG
       {sfx
         ? REF_TICKS.map((t, i) => (
             <Sequence key={i} name={`Tick ${i + 1}`} from={Math.round(t * REF_FPS)} durationInFrames={8} layout="none">
-              <Audio src={staticFile("Sfx/normalized/click-1-boost.wav")} volume={0.18 * sfxGain} />
+              <Audio src={staticFile(tickFor(i).src)} playbackRate={tickFor(i).rate} volume={0.18 * tickFor(i).vol * sfxGain} />
             </Sequence>
           ))
         : null}
