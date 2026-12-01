@@ -43,21 +43,21 @@ export const REF_CAPS: RefCap[] = [
     "w": 6.878
    },
    {
-    "t": "fungsinya",
+    "t": "fungsi",
     "k": "s",
-    "at": 0.46,
-    "w": 4.128
+    "at": 0.56,
+    "w": 2.612
    },
    {
     "t": "duit asli",
     "k": "l",
-    "at": 1.02,
+    "at": 0.94,
     "w": 3.021
    },
    {
     "t": "ya.",
     "k": "s",
-    "at": 1.32,
+    "at": 1.3,
     "w": 1.208
    }
   ]
@@ -73,15 +73,15 @@ export const REF_CAPS: RefCap[] = [
     "w": 5.502
    },
    {
-    "t": "teleponnya kapel lu,",
+    "t": "telepon nyokap lu,",
     "k": "s",
-    "at": 1.93,
-    "w": 8.254
+    "at": 1.96,
+    "w": 7.558
    },
    {
     "t": "lu bilang,",
     "k": "l",
-    "at": 2.73,
+    "at": 2.71,
     "w": 3.51
    }
   ]
@@ -139,10 +139,10 @@ export const REF_CAPS: RefCap[] = [
     "w": 4.512
    },
    {
-    "t": "tahun Jawa.",
+    "t": "Tanggung Jawab.",
     "k": "s",
     "at": 6.64,
-    "w": 5.107
+    "w": 7.497
    }
   ]
  },
@@ -169,21 +169,21 @@ export const REF_CAPS: RefCap[] = [
   "end": 9.43,
   "lines": [
    {
-    "t": "yang paling lu laki,",
+    "t": "apalagi lu laki,",
     "k": "s",
     "at": 8.05,
-    "w": 7.492
+    "w": 5.717
    },
    {
     "t": "jangan jadi",
     "k": "s",
-    "at": 8.76,
+    "at": 8.81,
     "w": 4.475
    },
    {
     "t": "banci.",
     "k": "l",
-    "at": 9.23,
+    "at": 9.25,
     "w": 2.451
    }
   ]
@@ -199,15 +199,15 @@ export const REF_CAPS: RefCap[] = [
     "w": 9.096
    },
    {
-    "t": "cuma lu",
+    "t": "cuma",
     "k": "s",
-    "at": 10.29,
-    "w": 3.294
+    "at": 10.45,
+    "w": 2.397
    },
    {
     "t": "komen-komen.",
     "k": "l",
-    "at": 10.73,
+    "at": 10.74,
     "w": 6.292
    }
   ]
@@ -303,14 +303,14 @@ export const REF_CAPS: RefCap[] = [
    {
     "t": "ini",
     "k": "s",
-    "at": 18.07,
+    "at": 18.05,
     "w": 0.938
    },
    {
-    "t": "Brevin Lecci,",
+    "t": "Privilege,",
     "k": "l",
-    "at": 18.34,
-    "w": 5.114
+    "at": 18.33,
+    "w": 3.695
    }
   ]
  },
@@ -331,10 +331,10 @@ export const REF_CAPS: RefCap[] = [
     "w": 0.938
    },
    {
-    "t": "orang tuanya.",
+    "t": "orang tuanya—",
     "k": "l",
     "at": 20.25,
-    "w": 5.512
+    "w": 6.276
    }
   ]
  },
@@ -351,14 +351,14 @@ export const REF_CAPS: RefCap[] = [
    {
     "t": "sadar gak sih?",
     "k": "l",
-    "at": 21.07,
+    "at": 21.05,
     "w": 5.759
    },
    {
-    "t": "lu ngetik kita apa?",
+    "t": "lu ngetik itu pake apa?",
     "k": "s",
-    "at": 21.72,
-    "w": 7.485
+    "at": 21.62,
+    "w": 9.235
    }
   ]
  },
@@ -367,10 +367,10 @@ export const REF_CAPS: RefCap[] = [
   "end": 24.65,
   "lines": [
    {
-    "t": "lu ngetik kita pake",
+    "t": "lu ngetik itu pake",
     "k": "s",
     "at": 22.9,
-    "w": 7.461
+    "w": 6.977
    },
    {
     "t": "handphone",
@@ -481,16 +481,16 @@ export const REF_CAPS: RefCap[] = [
     "w": 5.322
    },
    {
-    "t": "jari lu,",
+    "t": "jari lengkap,",
     "k": "l",
     "at": 32.51,
-    "w": 2.213
+    "w": 4.793
    },
    {
-    "t": "kaptangan.",
+    "t": "tangan.",
     "k": "s",
-    "at": 32.92,
-    "w": 4.752
+    "at": 33.06,
+    "w": 3.185
    }
   ]
  },
@@ -829,33 +829,33 @@ export const REF_CAPS: RefCap[] = [
   "end": 55.67,
   "lines": [
    {
-    "t": "gak perlu",
+    "t": "gak punya",
     "k": "s",
     "at": 54.31,
-    "w": 3.858
+    "w": 4.337
    },
    {
     "t": "otak",
     "k": "l",
-    "at": 54.63,
+    "at": 54.71,
     "w": 1.828
    },
    {
     "t": "tuh,",
     "k": "s",
-    "at": 54.85,
+    "at": 55.0,
     "w": 1.597
    },
    {
     "t": "liat gue",
     "k": "s",
-    "at": 55.05,
+    "at": 55.1,
     "w": 2.996
    },
    {
     "t": "otaknya.",
     "k": "l",
-    "at": 55.27,
+    "at": 55.3,
     "w": 3.499
    }
   ]
@@ -961,10 +961,10 @@ export const REF_CAPS: RefCap[] = [
     "w": 8.839
    },
    {
-    "t": "caranya mau",
+    "t": "caranya uang",
     "k": "s",
     "at": 61.61,
-    "w": 5.402
+    "w": 5.663
    },
    {
     "t": "bekerja?",
@@ -1021,10 +1021,10 @@ export const REF_CAPS: RefCap[] = [
   "end": 66.86,
   "lines": [
    {
-    "t": "kolaborasi",
+    "t": "konglomerasi",
     "k": "l",
     "at": 65.36,
-    "w": 4.188
+    "w": 5.552
    },
    {
     "t": "tuh kerjanya gimana?",
@@ -1091,4 +1091,4 @@ export const REF_CAPS: RefCap[] = [
 ];
 
 /** tick halus saat baris kunci muncul */
-export const REF_TICKS: number[] = [1.02, 2.73, 3.77, 4.83, 5.94, 7.82, 9.23, 10.73, 12.59, 13.88, 14.88, 16.24, 18.34, 20.25, 21.07, 23.8, 25.71, 28.24, 30.11, 31.45, 32.51, 34.65, 35.37, 37.73, 39.38, 40.67, 42.31, 43.98, 45.8, 46.65, 48.12, 49.45, 50.18, 51.71, 52.48, 52.93, 54.63, 55.27, 56.45, 57.09, 59.03, 59.25, 60.33, 62.12, 63.5, 64.27, 65.36, 67.55, 68.64, 69.08];
+export const REF_TICKS: number[] = [0.94, 2.71, 3.77, 4.83, 5.94, 7.82, 9.25, 10.74, 12.59, 13.88, 14.88, 16.24, 18.33, 20.25, 21.05, 23.8, 25.71, 28.24, 30.11, 31.45, 32.51, 34.65, 35.37, 37.73, 39.38, 40.67, 42.31, 43.98, 45.8, 46.65, 48.12, 49.45, 50.18, 51.71, 52.48, 52.93, 54.71, 55.3, 56.45, 57.09, 59.03, 59.25, 60.33, 62.12, 63.5, 64.27, 65.36, 67.55, 68.64, 69.08];
